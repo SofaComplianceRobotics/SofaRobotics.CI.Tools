@@ -79,7 +79,7 @@ endif()
 target_compile_definitions(${PROJECT_NAME} PUBLIC "CONFIG_PLUGIN_FILENAME=${_configPluginFileName}")
 target_compile_definitions(${PROJECT_NAME} PUBLIC "DEFAULT_CONFIG_PLUGIN_FILENAME=${_defaultConfigPluginFileName}")
 
-if(CMAKE_SYSTEM_NAME STREQUAL Darwin AND ${PLUGIN_SOFAPYTHON3})
+if(CMAKE_SYSTEM_NAME STREQUAL Darwin AND PLUGIN_SOFAPYTHON3)
     message("Embedding Python for SofaPython3")
     # embed Python in Sofa
     find_package(Python COMPONENTS Interpreter Development REQUIRED)
