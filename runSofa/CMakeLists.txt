@@ -79,14 +79,6 @@ endif()
 target_compile_definitions(${PROJECT_NAME} PUBLIC "CONFIG_PLUGIN_FILENAME=${_configPluginFileName}")
 target_compile_definitions(${PROJECT_NAME} PUBLIC "DEFAULT_CONFIG_PLUGIN_FILENAME=${_defaultConfigPluginFileName}")
 
-if(CMAKE_SYSTEM_NAME STREQUAL Darwin AND PLUGIN_SOFAPYTHON3)
-    message("Embedding Python for SofaPython3")
-    # embed Python in Sofa
-    find_package(Python COMPONENTS Interpreter Development REQUIRED)
-    find_package(pybind11 CONFIG REQUIRED)
-    target_link_libraries(${PROJECT_NAME} PRIVATE pybind11::embed)
-endif()
-
 target_link_libraries(${PROJECT_NAME} PUBLIC Sofa.Simulation.Common)
 target_link_libraries(${PROJECT_NAME} PUBLIC Sofa.GUI.Common)
 target_link_libraries(${PROJECT_NAME} PUBLIC Sofa.GUI.Batch)
@@ -118,3 +110,15 @@ sofa_add_targets_to_package(
     INCLUDE_SOURCE_DIR "${CMAKE_CURRENT_SOURCE_DIR}"
     INCLUDE_INSTALL_DIR "Sofa.GUI/runSofa"
     )
+
+function(_runsofa_embed_python_if_sp3)
+    if(APPLE AND (TARGET SofaPython3 OR PLUGIN_SOFAPYTHON3))
+        message(STATUS "Embedding Python in runSofa for SofaPython3")
+        find_package(Python COMPONENTS Interpreter Development REQUIRED)
+        find_package(pybind11 CONFIG REQUIRED)
+        target_link_libraries(runSofa PRIVATE pybind11::embed)
+    endif()
+endfunction()
+
+cmake_language(DEFER DIRECTORY "${CMAKE_SOURCE_DIR}" CALL _runsofa_embed_python_if_sp3)
+
